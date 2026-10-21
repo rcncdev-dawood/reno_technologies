@@ -29,6 +29,7 @@ import Reveal from "@/components/Reveal";
 import Counter from "@/components/Counter";
 import CardGlow from "@/components/CardGlow";
 import DemoForm from "@/components/DemoForm";
+import PhoneShowcase from "@/components/PhoneShowcase";
 import { products, site } from "@/lib/site";
 
 const solutions = [
@@ -72,18 +73,18 @@ const orbit = [
 
 function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden pt-36 pb-24">
+    <section id="top" className="relative overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-24">
       <div className="bg-grid" />
       <div className="blob" style={{ width: 460, height: 460, background: "var(--teal)", top: -120, left: -120 }} />
       <div className="blob" style={{ width: 420, height: 420, background: "var(--cyan)", bottom: -140, right: -100, animationDelay: "-6s" }} />
 
-      <div className="container-x relative grid items-center gap-16 lg:grid-cols-[1.1fr_1fr]">
+      <div className="container-x relative grid items-center gap-12 sm:gap-16 lg:grid-cols-[1.1fr_1fr]">
         <div>
           <Reveal>
             <span className="eyebrow"><i /> Software solutions for modern business</span>
           </Reveal>
           <Reveal delay={0.1}>
-            <h1 className="font-display mt-6 text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
+            <h1 className="font-display mt-6 text-[2.35rem] font-bold leading-[1.1] tracking-tight sm:text-6xl lg:text-7xl">
               One software to run your <span className="grad-text">entire business.</span>
             </h1>
           </Reveal>
@@ -97,10 +98,10 @@ function Hero() {
             <a href="#demo" className="btn btn-primary">Book a Demo <ArrowRight size={18} /></a>
             <a href="#products" className="btn btn-ghost"><Play size={16} /> See our software</a>
           </Reveal>
-          <Reveal delay={0.4} className="mt-12 grid max-w-md grid-cols-3 gap-6">
+          <Reveal delay={0.4} className="mt-10 grid max-w-md grid-cols-3 gap-4 sm:mt-12 sm:gap-6">
             {[[8, "+", "Core modules"], [3, "", "Platforms"], [2, "", "Countries"]].map(([n, s, l]) => (
               <div key={l}>
-                <div className="font-display text-4xl font-bold text-[var(--teal-2)]"><Counter to={n} suffix={s} /></div>
+                <div className="font-display text-3xl font-bold text-[var(--teal-2)] sm:text-4xl"><Counter to={n} suffix={s} /></div>
                 <div className="mt-1 text-sm text-[var(--muted)]">{l}</div>
               </div>
             ))}
@@ -136,10 +137,10 @@ function Hero() {
 
 function Heading({ eyebrow, title, text }) {
   return (
-    <div className="mx-auto mb-14 max-w-2xl text-center">
+    <div className="mx-auto mb-10 max-w-2xl text-center sm:mb-14">
       <Reveal><span className="eyebrow"><i /> {eyebrow}</span></Reveal>
       <Reveal delay={0.1}>
-        <h2 className="font-display mt-5 text-4xl font-bold tracking-tight sm:text-5xl">{title}</h2>
+        <h2 className="font-display mt-5 text-3xl font-bold tracking-tight sm:text-5xl">{title}</h2>
       </Reveal>
       {text && (
         <Reveal delay={0.2}>
@@ -159,18 +160,7 @@ function Mockup({ image, mobile }) {
       </div>
     );
   }
-  if (mobile) {
-    return (
-      <div className="shot grid place-items-center">
-        <div className="phone float">
-          <b /><b /><b /><b />
-          <div className="mock"><div className="main" style={{ padding: 0 }}><div className="chart" style={{ height: 60 }}>
-            {[40, 70, 55, 90, 65].map((h, i) => <i key={i} style={{ "--h": `${h}%`, "--d": `${i * 0.2}s` }} />)}
-          </div></div></div>
-        </div>
-      </div>
-    );
-  }
+  if (mobile) return <PhoneShowcase />;
   return (
     <div className="shot">
       <div className="mock">
@@ -266,7 +256,7 @@ export default function Home() {
             <div>
               <Reveal><span className="eyebrow"><i /> Platforms</span></Reveal>
               <Reveal delay={0.1}>
-                <h2 className="font-display mt-5 text-4xl font-bold tracking-tight sm:text-5xl">
+                <h2 className="font-display mt-5 text-3xl font-bold tracking-tight sm:text-5xl">
                   Web, mobile and desktop. <span className="grad-text">All connected.</span>
                 </h2>
               </Reveal>
@@ -333,7 +323,7 @@ export default function Home() {
                     <div className="mt-auto">
                       <a
                         href={p.link || undefined}
-                        target="_blank"
+                        target={p.link.startsWith("/") ? undefined : "_blank"}
                         rel="noopener noreferrer"
                         aria-disabled={!p.link}
                         className="btn btn-primary"
@@ -382,7 +372,7 @@ export default function Home() {
                       <div className="icon-box !mb-0"><MapPin size={24} /></div>
                       <span className="eyebrow !py-1">{o.flag}</span>
                     </div>
-                    <h3 className="font-display text-3xl font-bold">{o.city}</h3>
+                    <h3 className="font-display text-2xl font-bold sm:text-3xl">{o.city}</h3>
                     <p className="text-[var(--muted)]">{o.country}</p>
                     <div className="mt-5 grid gap-3 text-sm">
                       <p className="flex gap-3"><MapPin size={18} className="mt-0.5 shrink-0 text-[var(--teal-2)]" />{o.address}</p>
@@ -408,7 +398,7 @@ export default function Home() {
             <div>
               <Reveal><span className="eyebrow"><i /> Free demo</span></Reveal>
               <Reveal delay={0.1}>
-                <h2 className="font-display mt-5 text-4xl font-bold tracking-tight sm:text-5xl">
+                <h2 className="font-display mt-5 text-3xl font-bold tracking-tight sm:text-5xl">
                   Visit the demo or <span className="grad-text">book an appointment</span>
                 </h2>
               </Reveal>
@@ -440,9 +430,6 @@ export default function Home() {
             </div>
           </div>
           <div className="flex gap-3">
-            <Social href={site.social.facebook} label="Facebook">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-.9.4-1.7 1.8-1.7h1.6V3.8c-.3 0-1.3-.2-2.4-.2-2.5 0-4.1 1.5-4.1 4.2v2.7H7.6v3.3h2.8V22h3.1z" /></svg>
-            </Social>
             <Social href={site.social.instagram} label="Instagram">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" /></svg>
             </Social>

@@ -40,7 +40,7 @@ body {
 }
 
 .container-x {
-  width: min(1180px, 100% - 40px);
+  width: min(1180px, 100% - 32px);
   margin-inline: auto;
 }
 
@@ -343,7 +343,12 @@ body {
 
 .section {
   position: relative;
-  padding: 110px 0;
+  padding: 72px 0;
+}
+@media (min-width: 768px) {
+  .section {
+    padding: 110px 0;
+  }
 }
 .eyebrow {
   display: inline-flex;
@@ -540,5 +545,350 @@ body {
   .reveal {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* ---------- Mobile / responsive ---------- */
+img,
+svg {
+  max-width: 100%;
+}
+.btn {
+  min-height: 46px;
+  justify-content: center;
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 1.25rem;
+    border-radius: 20px;
+  }
+  .btn {
+    padding: 0.8rem 1.25rem;
+  }
+  .nav .logo-mark {
+    width: 34px;
+    height: 34px;
+  }
+  .orbit-wrap {
+    width: min(360px, 88vw);
+  }
+  .node {
+    width: 40px;
+    height: 40px;
+  }
+  .node > span {
+    border-radius: 12px;
+  }
+  .node svg {
+    width: 18px;
+    height: 18px;
+  }
+  .core span {
+    font-size: 2.4rem;
+  }
+  .blob {
+    filter: blur(70px);
+    opacity: 0.28;
+  }
+  .phone {
+    width: 120px;
+  }
+  .field {
+    font-size: 16px; /* iOS zoom na kare */
+  }
+  .marquee-track {
+    animation-duration: 24s;
+  }
+}
+
+@media (max-width: 380px) {
+  .nav .font-display.text-lg {
+    font-size: 1rem;
+  }
+  .eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+  }
+}
+
+/* touch devices: hover lifts na rahen */
+@media (hover: none) {
+  .card:hover {
+    transform: none;
+  }
+  .card:hover .icon-box {
+    transform: none;
+  }
+}
+
+/* ---------- Mobile app prototype ---------- */
+.proto-phone {
+  width: min(390px, 92vw);
+  height: min(844px, calc(100dvh - 190px));
+  min-height: 560px;
+  border-radius: 44px;
+  padding: 10px;
+  background: linear-gradient(160deg, #1d3b48, #0b1d28);
+  box-shadow: 0 30px 80px -20px rgba(0, 211, 189, 0.35), 0 0 0 1px var(--line);
+}
+.proto-screen {
+  position: relative;
+  height: 100%;
+  border-radius: 34px;
+  overflow: hidden;
+  background: #07131b;
+  display: flex;
+  flex-direction: column;
+  animation: screen-in 0.32s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.proto-screen[data-dir="back"] {
+  animation-name: screen-back;
+}
+@keyframes screen-in {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+}
+@keyframes screen-back {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+}
+.proto-body {
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.proto-body::-webkit-scrollbar {
+  display: none;
+}
+.proto-body img,
+.proto-bar img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.proto-bar {
+  flex-shrink: 0;
+}
+.proto-spot {
+  position: absolute;
+  border-radius: 12px;
+  cursor: pointer;
+  background: transparent;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+.proto-spot:hover {
+  background: rgba(0, 211, 189, 0.1);
+}
+.proto-spot:active {
+  background: rgba(0, 211, 189, 0.22);
+}
+.proto-spot.show {
+  background: rgba(0, 183, 215, 0.18);
+  box-shadow: inset 0 0 0 2px rgba(0, 211, 189, 0.9);
+}
+.btn:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+@media (max-width: 480px) {
+  .proto-phone {
+    border-radius: 32px;
+    padding: 8px;
+  }
+  .proto-screen {
+    border-radius: 25px;
+  }
+}
+
+/* ---------- Phone showcase (Reno Mobile card) ----------
+   Sirf transform/opacity animate hote hain (GPU), koi blur/backdrop-filter/background-position nahi. */
+.showcase {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 42%, #0f3341 0%, #07131b 68%);
+  contain: paint;
+}
+.showcase-glow {
+  position: absolute;
+  width: 62%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 211, 189, 0.32), transparent 66%);
+  animation: glow-pulse 4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+@keyframes glow-pulse {
+  50% {
+    transform: scale(1.12);
+    opacity: 0.7;
+  }
+}
+.showcase-ring {
+  position: absolute;
+  width: 78%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px dashed rgba(0, 211, 189, 0.35);
+  animation: spin 40s linear infinite;
+  will-change: transform;
+}
+.showcase-ring.r2 {
+  width: 56%;
+  border-style: solid;
+  border-color: rgba(0, 183, 215, 0.25);
+  animation-direction: reverse;
+  animation-duration: 30s;
+}
+.phone-live {
+  position: relative;
+  z-index: 2;
+  height: 90%;
+  aspect-ratio: 9 / 18.5;
+  border-radius: 28px;
+  border: 3px solid #1f4252;
+  background: #07131b;
+  overflow: hidden;
+  container-type: size;
+  isolation: isolate;
+  transform: translateZ(0);
+  box-shadow: 0 0 40px rgba(0, 211, 189, 0.25);
+  animation: float 6s ease-in-out infinite;
+  will-change: transform;
+}
+.phone-notch {
+  position: absolute;
+  z-index: 3;
+  top: 6px;
+  left: 50%;
+  width: 28%;
+  height: 7px;
+  border-radius: 999px;
+  background: #000;
+  transform: translateX(-50%);
+}
+.phone-screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+}
+.phone-screen.on {
+  opacity: 1;
+  will-change: transform;
+  animation: scroll-screen 9s ease-in-out infinite alternate;
+}
+@keyframes scroll-screen {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, min(0px, calc(-100% + 100cqh)), 0);
+  }
+}
+.showcase.paused *,
+.showcase.paused {
+  animation-play-state: paused !important;
+}
+.phone-dots {
+  position: absolute;
+  z-index: 3;
+  bottom: 8px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+.phone-dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transition: background 0.3s, transform 0.3s;
+}
+.phone-dots i.on {
+  background: var(--teal-2);
+  transform: scaleX(2.6);
+}
+.chip-float {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 14px;
+  border: 1px solid rgba(0, 211, 189, 0.4);
+  background: rgba(7, 19, 27, 0.92);
+  color: var(--teal-2);
+  animation: float 5s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+  will-change: transform;
+}
+.chip-float span {
+  display: grid;
+  line-height: 1.2;
+}
+.chip-float b {
+  color: var(--text);
+  font-size: 0.82rem;
+}
+.chip-float small {
+  color: var(--muted);
+  font-size: 0.68rem;
+}
+.chip-float.c1 {
+  top: 12%;
+  left: 5%;
+}
+.chip-float.c2 {
+  top: 44%;
+  right: 4%;
+}
+.chip-float.c3 {
+  bottom: 12%;
+  left: 7%;
+}
+@media (max-width: 640px) {
+  .showcase {
+    aspect-ratio: 1 / 1;
+  }
+  .chip-float {
+    padding: 0.35rem 0.5rem;
+    gap: 0.35rem;
+    border-radius: 11px;
+  }
+  .chip-float b {
+    font-size: 0.7rem;
+  }
+  .chip-float small {
+    font-size: 0.58rem;
+  }
+  .chip-float svg {
+    width: 12px;
+    height: 12px;
+  }
+  .chip-float.c1 {
+    left: 2%;
+  }
+  .chip-float.c2 {
+    right: 2%;
+  }
+  .chip-float.c3 {
+    left: 3%;
   }
 }

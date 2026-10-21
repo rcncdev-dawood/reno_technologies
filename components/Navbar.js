@@ -44,7 +44,7 @@ export default function Navbar() {
         </nav>
 
         <button
-          className="md:hidden"
+          className="grid h-11 w-11 place-items-center md:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           onClick={() => setOpen((v) => !v)}
         >
@@ -53,7 +53,7 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <nav className="container-x flex flex-col gap-4 pb-6 md:hidden">
+        <nav className="container-x flex max-h-[calc(100dvh-72px)] flex-col gap-4 overflow-y-auto pb-6 md:hidden">
           {links.map(([label, href]) => (
             <a key={href} href={href} className="link text-base" onClick={() => setOpen(false)}>
               {label}

@@ -1,0 +1,302 @@
+{
+ "login": {
+  "w": 780,
+  "h": 1688,
+  "bar": null,
+  "barH": 0
+ },
+ "sign-up": {
+  "w": 780,
+  "h": 1688,
+  "bar": null,
+  "barH": 0
+ },
+ "forgot-password": {
+  "w": 780,
+  "h": 1688,
+  "bar": null,
+  "barH": 0
+ },
+ "forgot-sent": {
+  "w": 780,
+  "h": 1688,
+  "bar": null,
+  "barH": 0
+ },
+ "otp": {
+  "w": 780,
+  "h": 1688,
+  "bar": null,
+  "barH": 0
+ },
+ "otp-verified": {
+  "w": 780,
+  "h": 1688,
+  "bar": null,
+  "barH": 0
+ },
+ "dashboard": {
+  "w": 780,
+  "h": 5012,
+  "bar": "nav",
+  "barH": 168
+ },
+ "sales-hub": {
+  "w": 780,
+  "h": 1520,
+  "bar": "nav",
+  "barH": 168
+ },
+ "stock-hub": {
+  "w": 780,
+  "h": 1520,
+  "bar": "nav",
+  "barH": 168
+ },
+ "accounts-hub": {
+  "w": 780,
+  "h": 1584,
+  "bar": "nav",
+  "barH": 168
+ },
+ "more": {
+  "w": 780,
+  "h": 4504,
+  "bar": "nav",
+  "barH": 168
+ },
+ "product-master": {
+  "w": 780,
+  "h": 3552,
+  "bar": "nav",
+  "barH": 168
+ },
+ "add-product": {
+  "w": 780,
+  "h": 1860,
+  "bar": "action",
+  "barH": 178
+ },
+ "inventory": {
+  "w": 780,
+  "h": 3652,
+  "bar": "nav",
+  "barH": 168
+ },
+ "sales-invoices": {
+  "w": 780,
+  "h": 1520,
+  "bar": "nav",
+  "barH": 168
+ },
+ "invoice-form": {
+  "w": 780,
+  "h": 7092,
+  "bar": "action",
+  "barH": 178
+ },
+ "sales-quotations": {
+  "w": 780,
+  "h": 1520,
+  "bar": "nav",
+  "barH": 168
+ },
+ "quotation-form": {
+  "w": 780,
+  "h": 7560,
+  "bar": "action",
+  "barH": 178
+ },
+ "pos-billing": {
+  "w": 780,
+  "h": 2176,
+  "bar": "pos",
+  "barH": 160
+ },
+ "pos-checkout": {
+  "w": 780,
+  "h": 2590,
+  "bar": null,
+  "barH": 0
+ },
+ "payment-terminal": {
+  "w": 780,
+  "h": 1688,
+  "bar": null,
+  "barH": 0
+ },
+ "pos-return": {
+  "w": 780,
+  "h": 1688,
+  "bar": null,
+  "barH": 0
+ },
+ "sales-returns": {
+  "w": 780,
+  "h": 1520,
+  "bar": "nav",
+  "barH": 168
+ },
+ "sales-return-form": {
+  "w": 780,
+  "h": 3786,
+  "bar": "action",
+  "barH": 178
+ },
+ "purchase-quotations": {
+  "w": 780,
+  "h": 1520,
+  "bar": "nav",
+  "barH": 168
+ },
+ "purchase-quotation-form": {
+  "w": 780,
+  "h": 2386,
+  "bar": "action",
+  "barH": 178
+ },
+ "purchase-invoices": {
+  "w": 780,
+  "h": 1520,
+  "bar": "nav",
+  "barH": 168
+ },
+ "purchase-invoice-form": {
+  "w": 780,
+  "h": 2418,
+  "bar": "action",
+  "barH": 178
+ },
+ "purchase-returns": {
+  "w": 780,
+  "h": 1520,
+  "bar": "nav",
+  "barH": 168
+ },
+ "purchase-return-form": {
+  "w": 780,
+  "h": 5336,
+  "bar": "action",
+  "barH": 178
+ },
+ "customers": {
+  "w": 780,
+  "h": 1520,
+  "bar": "nav",
+  "barH": 168
+ },
+ "add-customer": {
+  "w": 780,
+  "h": 4036,
+  "bar": "action",
+  "barH": 178
+ },
+ "customers-list": {
+  "w": 780,
+  "h": 1542,
+  "bar": "nav",
+  "barH": 168
+ },
+ "add-customer-form": {
+  "w": 780,
+  "h": 3966,
+  "bar": "action",
+  "barH": 178
+ },
+ "account-management": {
+  "w": 780,
+  "h": 4364,
+  "bar": "nav",
+  "barH": 168
+ },
+ "create-account": {
+  "w": 780,
+  "h": 1510,
+  "bar": "action",
+  "barH": 178
+ },
+ "account-types": {
+  "w": 780,
+  "h": 3900,
+  "bar": "nav",
+  "barH": 168
+ },
+ "add-account-sheet": {
+  "w": 808,
+  "h": 1286,
+  "bar": null,
+  "barH": 0
+ },
+ "general-ledger": {
+  "w": 780,
+  "h": 2424,
+  "bar": "nav",
+  "barH": 168
+ },
+ "journal-entry": {
+  "w": 780,
+  "h": 1510,
+  "bar": "action",
+  "barH": 178
+ },
+ "accounts-payable": {
+  "w": 780,
+  "h": 1520,
+  "bar": "nav",
+  "barH": 168
+ },
+ "credit-form": {
+  "w": 780,
+  "h": 3480,
+  "bar": null,
+  "barH": 0
+ },
+ "debit-form": {
+  "w": 780,
+  "h": 3480,
+  "bar": null,
+  "barH": 0
+ },
+ "chart-of-accounts": {
+  "w": 780,
+  "h": 1520,
+  "bar": "nav",
+  "barH": 168
+ },
+ "register-business": {
+  "w": 780,
+  "h": 2652,
+  "bar": null,
+  "barH": 0
+ },
+ "apply-license": {
+  "w": 780,
+  "h": 2758,
+  "bar": null,
+  "barH": 0
+ },
+ "license-status": {
+  "w": 780,
+  "h": 1696,
+  "bar": null,
+  "barH": 0
+ },
+ "permissions": {
+  "w": 780,
+  "h": 2728,
+  "bar": null,
+  "barH": 0
+ },
+ "audit-log": {
+  "w": 780,
+  "h": 2176,
+  "bar": null,
+  "barH": 0
+ },
+ "my-profile": {
+  "w": 780,
+  "h": 2504,
+  "bar": null,
+  "barH": 0
+ }
+}
